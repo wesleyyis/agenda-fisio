@@ -21,5 +21,6 @@ var APP_URL = "https://agendaprox.netlify.app/";
    Pode ficar exposta no frontend; a chave privada fica só nos Secrets do Supabase.
    Deixe vazia ("") enquanto o push não estiver configurado: o app continua
    funcionando e os lembretes locais (com o site aberto) seguem ativos. */
-var VAPID_PUBLIC_KEY = "";
+var VAPID_PUBLIC_KEY =
+  "BKie7ZVZA9SWhl7DNHCQtbHLxXqPrzRQvBcSZ7u5Ty0UvyiZMONU4H3NRJYrF5I9xvs9lEdEFAZYgI3RF4KrkqI";
 /* ======================================================== */

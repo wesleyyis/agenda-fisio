@@ -22,7 +22,8 @@ Você **não precisa mexer** nestes arquivos, a não ser onde for indicado:
 | `js/config.js` | **Único arquivo que você vai editar**: colar a chave pública VAPID. |
 | `supabase/push_subscriptions.sql` | Cria a tabela onde ficam as inscrições push. |
 | `supabase/functions/send-push/index.ts` | Função que envia o push. |
-| `supabase/functions/send-push/gerar-chaves.ts` | Gera as chaves VAPID. |
+| `supabase/functions/send-push/gerar-chaves.ts` | Gera as chaves VAPID (versão Deno). |
+| `supabase/functions/send-push/gerar-chaves.mjs` | Gera as chaves VAPID (versão Node, sem instalar Deno). |
 | `docs/PWA.md` | Documentação técnica detalhada. |
 
 Dados do projeto (confirme antes de começar):
@@ -65,27 +66,50 @@ O resultado deve aparecer como sucesso. Em **Table Editor**, a tabela
 
 As chaves VAPID são o par de chaves usado para enviar notificações Web Push.
 
-### 3.1 Instalar o Deno
+### 3.1 Escolha o caminho: Node (mais fácil) ou Deno
 
-No PowerShell:
+**Opção A — Node.js (não precisa instalar nada novo se você já tem Node):**
+
+Confira no PowerShell:
+
+```powershell
+node -v
+```
+
+Se aparecer algo como `v20.x` ou maior, pode usar direto o passo 3.2-A.
+
+Se disser que `node` não existe, instale:
+
+```powershell
+winget install OpenJS.NodeJS.LTS
+```
+
+Feche o terminal e abra um novo.
+
+**Opção B — Deno:**
 
 ```powershell
 winget install DenoLand.Deno
 ```
 
 Feche o terminal e abra um novo para o comando ficar disponível.
-
 Se o `winget` não funcionar, baixe o instalador em: https://deno.com
 
 ### 3.2 Gerar as chaves
 
-Dentro da pasta do projeto, rode:
+**Opção A — com Node** (dentro da pasta do projeto):
+
+```powershell
+node supabase/functions/send-push/gerar-chaves.mjs
+```
+
+**Opção B — com Deno** (dentro da pasta do projeto):
 
 ```powershell
 deno run --allow-env supabase/functions/send-push/gerar-chaves.ts
 ```
 
-Vai aparecer algo assim:
+Os dois geram exatamente o mesmo resultado:
 
 ```text
 === 1) Supabase → Edge Functions → Secrets ===
